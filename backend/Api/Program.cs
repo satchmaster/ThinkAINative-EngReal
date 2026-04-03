@@ -19,6 +19,10 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
+// TAIND-17 (BLOCKED): ErrorHandlingMiddleware exists under Middleware/ but is NOT added to the pipeline.
+// Centralized error handling is blocked pending architectural decisions; wiring it would change runtime behavior.
+// Dependencies (error contract, logging correlation, client mapping) must be resolved before: app.UseMiddleware<ErrorHandlingMiddleware>();
+
 app.UseCors();
 app.MapControllers();
 

@@ -36,6 +36,7 @@ export function Login() {
         `Signed in as ${data.user.displayName}. Token: ${data.token.slice(0, 16)}…`
       );
     } catch (err) {
+      // TAIND-17 (BLOCKED): After api.ts maps backend errors to a stable type/shape, branch here for codes/messages — no UI change yet.
       setStatus("error");
       if (err instanceof ApiError) {
         setMessage(err.message);

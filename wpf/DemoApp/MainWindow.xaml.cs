@@ -5,6 +5,9 @@ using DemoApp.Validation;
 
 namespace DemoApp;
 
+// TAIND-17 (BLOCKED): Planned centralized error strategy — shared helpers for HTTP vs validation vs unexpected exceptions,
+// aligned with backend ErrorResponse once defined. STATUS: blocked by same architectural dependencies as API/web; no behavior change in this file yet.
+
 public partial class MainWindow : Window
 {
     private static readonly HttpClient Http = new()
@@ -44,6 +47,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
+            // TAIND-17 (BLOCKED): Align unexpected-error UX with centralized desktop error policy when defined.
             Debug.WriteLine($"[TAIND-15] Sign-in validation unexpected error: {ex}");
             Console.WriteLine($"[TAIND-15] Sign-in validation unexpected error: {ex}");
 
@@ -70,6 +74,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
+            // TAIND-17 (BLOCKED): Route through shared error presenter / parse API error body when standardized.
             MessageBox.Show(
                 $"Could not reach the API at {Http.BaseAddress}api/health.\n\n{ex.Message}",
                 "Health check failed",
