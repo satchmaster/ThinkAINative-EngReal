@@ -2,7 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Think AI Native Demo"
-        Height="380"
+        Height="420"
         Width="480">
   <StackPanel Margin="24">
     <TextBlock Text="Think AI Native Demo"
@@ -14,8 +14,13 @@
              MinWidth="280" />
     <Label Content="Password" Target="{Binding ElementName=PasswordBox}" />
     <PasswordBox x:Name="PasswordBox"
-                 Margin="0,0,0,16"
+                 Margin="0,0,0,8"
                  MinWidth="280" />
+    <TextBlock FontSize="11"
+               Foreground="Gray"
+               TextWrapping="Wrap"
+               Margin="0,0,0,12"
+               Text="TAIND-15 (WIP): Username ≥ 3 chars — letters, numbers, underscore only. Password ≥ 6 chars with at least one letter or digit." />
     <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
       <Button Content="Sign in"
               Width="120"
