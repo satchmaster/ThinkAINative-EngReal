@@ -8,9 +8,18 @@
     <TextBlock Text="Think AI Native Demo"
                FontSize="20"
                Margin="0,0,0,16" />
-    <Button Content="Action (placeholder)"
+    <Label Content="Username" Target="{Binding ElementName=UsernameBox}" />
+    <TextBox x:Name="UsernameBox"
+             Margin="0,0,0,8"
+             MinWidth="280" />
+    <Label Content="Password" Target="{Binding ElementName=PasswordBox}" />
+    <PasswordBox x:Name="PasswordBox"
+                 Margin="0,0,0,16"
+                 MinWidth="280" />
+    <Button Content="Sign in"
             Width="200"
             HorizontalAlignment="Left"
-            Padding="12,8" />
+            Padding="12,8"
+            Click="SignIn_Click" />
   </StackPanel>
 </Window>
