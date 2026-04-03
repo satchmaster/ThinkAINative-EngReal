@@ -1,3 +1,9 @@
+/**
+ * TAIND-17 — Error handling standardization (BLOCKED).
+ * Future: map all non-OK responses to a single backend error shape (e.g. code + message + traceId from ErrorResponse).
+ * STATUS: BLOCKED — pending API contract and architectural sign-off; no client behavior change until unblocked.
+ * Dependencies: finalized JSON schema, i18n policy, and coordination with WPF error display.
+ */
 const baseUrl = "";
 
 export type LoginSuccess = {
@@ -46,6 +52,7 @@ export async function login(
   const data = (await readJson(res)) as LoginSuccess & { message?: string };
 
   if (!res.ok) {
+    // TAIND-17 (BLOCKED): Replace ad-hoc message extraction with parseErrorPayload(res, data) when backend is standardized.
     const msg =
       typeof data.message === "string"
         ? data.message
@@ -80,6 +87,7 @@ export async function getHealth(): Promise<{
   };
 
   if (!res.ok) {
+    // TAIND-17 (BLOCKED): Same standardized error mapping as login() once contract exists.
     throw new ApiError(`Health check failed (${res.status})`, res.status);
   }
 

@@ -4,6 +4,10 @@ using ThinkAINative.Api.Services;
 
 namespace ThinkAINative.Api.Controllers;
 
+// TAIND-17 (BLOCKED): When centralized error handling is enabled, this controller’s error responses should be
+// normalized (e.g. validation vs auth vs server) via middleware or filters — expect consistent ErrorResponse/problem+json shape.
+// No controller refactor until TAIND-17 unblocked; current BadRequest/Ok behavior unchanged.
+
 [ApiController]
 [Route("api/[controller]")]
 public class AuthController : ControllerBase
@@ -20,6 +24,7 @@ public class AuthController : ControllerBase
     [HttpPost("login")]
     public IActionResult Login([FromBody] LoginRequest? request)
     {
+        // TAIND-17: Future — delegate error shaping to centralized pipeline; keep explicit returns for now.
         if (request is null)
         {
             _log.Log("Login rejected: missing body");
