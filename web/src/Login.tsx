@@ -1,9 +1,5 @@
 import { FormEvent, useState } from "react";
-
-type LoginSuccess = {
-  token: string;
-  user: { username: string; displayName: string };
-};
+import { ApiError, login } from "./api";
 
 export function Login() {
   const [username, setUsername] = useState("");
@@ -19,43 +15,25 @@ export function Login() {
     setMessage("");
 
     try {
-      const res = await fetch("/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password }),
-      });
-
-      const data = (await res.json()) as LoginSuccess | { message?: string };
-
-      if (!res.ok) {
-        const errText =
-          "message" in data && typeof data.message === "string"
-            ? data.message
-            : `Login failed (${res.status})`;
-        setStatus("error");
-        setMessage(errText);
-        return;
-      }
-
-      if ("token" in data && "user" in data) {
-        setStatus("success");
-        setMessage(
-          `Signed in as ${data.user.displayName}. Token: ${data.token.slice(0, 16)}…`
-        );
-      } else {
-        setStatus("error");
-        setMessage("Unexpected response from server.");
-      }
-    } catch {
+      const data = await login(username, password);
+      setStatus("success");
+      setMessage(
+        `Signed in as ${data.user.displayName}. Token: ${data.token.slice(0, 16)}…`
+      );
+    } catch (err) {
       setStatus("error");
-      setMessage("Could not reach the API. Is it running on port 5000?");
+      if (err instanceof ApiError) {
+        setMessage(err.message);
+      } else {
+        setMessage("Something went wrong. Please try again.");
+      }
     }
   }
 
   return (
     <div>
       <h1>Think AI Native Demo</h1>
-      <p>Sign in (Sprint 2 — demo auth)</p>
+      <p>Sign in (demo auth — API via <code>api.ts</code>)</p>
       <form onSubmit={handleSubmit}>
         <div>
           <label htmlFor="username">Username</label>

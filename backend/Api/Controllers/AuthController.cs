@@ -9,10 +9,12 @@ namespace ThinkAINative.Api.Controllers;
 public class AuthController : ControllerBase
 {
     private readonly InMemoryAuthService _auth;
+    private readonly LoggingService _log;
 
-    public AuthController(InMemoryAuthService auth)
+    public AuthController(InMemoryAuthService auth, LoggingService log)
     {
         _auth = auth;
+        _log = log;
     }
 
     [HttpPost("login")]
@@ -20,14 +22,17 @@ public class AuthController : ControllerBase
     {
         if (request is null)
         {
+            _log.Log("Login rejected: missing body");
             return BadRequest(new { message = "Request body is required." });
         }
 
         if (!_auth.TryLogin(request.Username, request.Password, out var response) || response is null)
         {
+            _log.Log($"Login rejected: empty credentials (user '{request.Username}')");
             return BadRequest(new { message = "Username and password are required." });
         }
 
+        _log.Log($"Login succeeded for '{response.User.Username}'");
         return Ok(response);
     }
 }

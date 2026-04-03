@@ -14,13 +14,19 @@ Solution layout, health endpoint, placeholder login UI, and basic WPF window.
 - **Web:** `Login` page uses local state, calls the login API (via dev proxy to the API), and shows **success or error** from the response.
 - **WPF:** Username and password fields with **validation** — empty values show a **warning** `MessageBox` before proceeding.
 
+### Sprint 3 — Integrations & cross-cutting
+
+- **Backend:** `LoggingService` writes timestamped lines to the **console**; injected into **Health** and **Auth** controllers. `HealthCheckService` holds the health payload so controllers stay thin.
+- **Web:** `src/api.ts` centralizes **login** and **health** calls, maps errors to a small **`ApiError`** type, and the **Login** page uses it for clearer success/failure handling.
+- **WPF:** **Check API health** calls `GET /api/health` on `http://localhost:5000` and shows the JSON in a `MessageBox`, with a simple **error** dialog if the request fails.
+
 ## Structure
 
 | Path | Description |
 |------|-------------|
 | `backend/Api` | ASP.NET Core Web API (.NET 8). `GET /api/health`, `POST /api/auth/login`. |
-| `web` | Vite + React + TypeScript SPA. Single `Login` page (no router). |
-| `wpf/DemoApp` | WPF desktop app (`net8.0-windows`) with sign-in fields and validation. |
+| `web` | Vite + React + TypeScript SPA. `api.ts` + single `Login` page (no router). |
+| `wpf/DemoApp` | WPF app: sign-in validation + **Check API health** (HTTP to the API). |
 | `ThinkAINative.sln` | Visual Studio / `dotnet` solution for the .NET projects. |
 
 ## Prerequisites
@@ -58,6 +64,8 @@ dotnet run --project wpf/DemoApp/DemoApp.csproj
 ```
 
 (WPF requires Windows.)
+
+**WPF health button:** start the API on port **5000** first; otherwise the health check shows an error dialog.
 
 ## Next steps (out of scope for this demo)
 

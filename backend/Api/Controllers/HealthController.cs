@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using ThinkAINative.Api.Services;
 
 namespace ThinkAINative.Api.Controllers;
 
@@ -6,13 +7,19 @@ namespace ThinkAINative.Api.Controllers;
 [Route("api/[controller]")]
 public class HealthController : ControllerBase
 {
+    private readonly HealthCheckService _health;
+    private readonly LoggingService _log;
+
+    public HealthController(HealthCheckService health, LoggingService log)
+    {
+        _health = health;
+        _log = log;
+    }
+
     [HttpGet]
     public IActionResult Get()
     {
-        return Ok(new
-        {
-            status = "ok",
-            timestamp = DateTime.UtcNow
-        });
+        _log.Log("Health check requested");
+        return Ok(_health.GetStatus());
     }
 }

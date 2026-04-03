@@ -2,6 +2,8 @@ using ThinkAINative.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddSingleton<LoggingService>();
+builder.Services.AddSingleton<HealthCheckService>();
 builder.Services.AddSingleton<InMemoryAuthService>();
 builder.Services.AddControllers();
 
