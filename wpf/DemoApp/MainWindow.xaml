@@ -1,0 +1,16 @@
+<Window x:Class="DemoApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Think AI Native Demo"
+        Height="320"
+        Width="480">
+  <StackPanel Margin="24">
+    <TextBlock Text="Think AI Native Demo"
+               FontSize="20"
+               Margin="0,0,0,16" />
+    <Button Content="Action (placeholder)"
+            Width="200"
+            HorizontalAlignment="Left"
+            Padding="12,8" />
+  </StackPanel>
+</Window>

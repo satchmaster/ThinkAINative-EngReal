@@ -1,0 +1,15 @@
+# Build outputs
+**/bin/
+**/obj/
+web/node_modules/
+web/dist/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+
+# OS
+Thumbs.db
+Desktop.ini
