@@ -1,5 +1,15 @@
 import { FormEvent, useState } from "react";
 import { ApiError, login } from "./api";
+import { canAccessFeature, type AppFeature } from "./rbac/permissions";
+import { mockRoleAfterLogin } from "./rbac/mockSessionRole";
+import { UserRole } from "./rbac/roles";
+
+const allFeatures: AppFeature[] = [
+  "dashboard",
+  "reports",
+  "adminPanel",
+  "viewerContent",
+];
 
 export function Login() {
   const [username, setUsername] = useState("");
@@ -8,14 +18,19 @@ export function Login() {
     "idle"
   );
   const [message, setMessage] = useState("");
+  /** TAIND-14 WIP: mock role after login; no global store yet. */
+  const [sessionRole, setSessionRole] = useState<UserRole | null>(null);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setStatus("loading");
     setMessage("");
+    setSessionRole(null);
 
     try {
       const data = await login(username, password);
+      const role = mockRoleAfterLogin(username);
+      setSessionRole(role);
       setStatus("success");
       setMessage(
         `Signed in as ${data.user.displayName}. Token: ${data.token.slice(0, 16)}…`
@@ -34,6 +49,10 @@ export function Login() {
     <div>
       <h1>Think AI Native Demo</h1>
       <p>Sign in (demo auth — API via <code>api.ts</code>)</p>
+      <p>
+        <strong>TAIND-14 (WIP):</strong> Role-based access is started on the web only —
+        rules are hardcoded, not enforced by routes or the server yet.
+      </p>
       <form onSubmit={handleSubmit}>
         <div>
           <label htmlFor="username">Username</label>
@@ -66,6 +85,29 @@ export function Login() {
           {status === "success" ? "Success: " : status === "error" ? "Error: " : ""}
           {message}
         </p>
+      ) : null}
+      {status === "success" && sessionRole !== null ? (
+        <section aria-label="Mock role (WIP)">
+          {/*
+            TODO: Future backend enforcement — hide or trust nothing until tokens/roles
+            are validated on the API for every protected action.
+          */}
+          <p>
+            <strong>Mock role (local state):</strong> {sessionRole}
+          </p>
+          <p>
+            Feature hints from <code>canAccessFeature</code>{" "}
+            {/* TODO: Future route protection — no router guards in Sprint 4 */}
+            (not route-guarded):
+          </p>
+          <ul>
+            {allFeatures.map((f) => (
+              <li key={f}>
+                {f}: {canAccessFeature(sessionRole, f) ? "allowed" : "not allowed"}
+              </li>
+            ))}
+          </ul>
+        </section>
       ) : null}
     </div>
   );
